@@ -1,0 +1,141 @@
+/* ============================================================
+   rtl.css — direction, typography and RTL/LTR mirroring
+   Loaded AFTER tokens/base/components/pages so these rules win.
+   ------------------------------------------------------------
+   · Per-language font stacks  (html[data-lang="…"])
+   · Directional icon mirroring (arrows & carets flip in RTL)
+   · Script-aware fixes (no letter-spacing on Arabic/Persian)
+   · Direction-aware slide animations (toast slide, hover nudges)
+   ============================================================ */
+
+/* ── Fonts per language ────────────────────────────────────── */
+html[data-lang="fa"] {
+  --font-body: "Vazirmatn", "Tajawal", "Inter", system-ui, sans-serif;
+  --font-display: "Vazirmatn", "Tajawal", Georgia, serif;
+  --font-mono: "Vazirmatn", "Tajawal", monospace;
+}
+html[data-lang="ar"] {
+  --font-body: "Tajawal", "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-display: "Tajawal", "Vazirmatn", Georgia, serif;
+  --font-mono: "Tajawal", "Vazirmatn", monospace;
+}
+html[data-lang="en"] {
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+/* Arabic/Persian line-height + size tuning (taller descenders) */
+html[data-lang="fa"] body,
+html[data-lang="ar"] body { letter-spacing: 0; }
+
+html[dir="rtl"] {
+  --slide-x: -1;
+}
+html[dir="ltr"] {
+  --slide-x: 1;
+}
+
+/* ── Script safety: no letter-spacing on connected scripts ── */
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .kicker,
+html[dir="rtl"] .mono-label,
+html[dir="rtl"] .display-hero,
+html[dir="rtl"] .footer-col h4,
+html[dir="rtl"] .filter-group h4,
+html[dir="rtl"] .cd-block .block-title,
+html[dir="rtl"] .pd-block .block-title,
+html[dir="rtl"] .stat-card .lbl,
+html[dir="rtl"] .hero-stat .lbl,
+html[dir="rtl"] .cat-count,
+html[dir="rtl"] .breadcrumbs,
+html[dir="rtl"] .company-card .cc-foot,
+html[dir="rtl"] .product-card .pc-brand,
+html[dir="rtl"] .pdc-meta,
+html[dir="rtl"] .ar-meta,
+html[dir="rtl"] .ct-result,
+html[dir="rtl"] .filter-chip,
+html[dir="rtl"] .count,
+html[dir="rtl"] .result-tab .count,
+html[dir="rtl"] .arrow-link,
+html[dir="rtl"] .scroll-hint {
+  letter-spacing: 0 !important;
+}
+
+/* ── Text alignment that must follow the reading direction ── */
+html[dir="rtl"] .user-dropdown a,
+html[dir="rtl"] .user-dropdown button,
+html[dir="rtl"] .filter-group .fg-item {
+  text-align: right;
+}
+
+/* ── Toast: accent + slide from the correct side ──────────── */
+html[dir="rtl"] .toast.out {
+  transform: translateX(-30px);
+}
+
+/* ── Hover nudges mirror in RTL ───────────────────────────── */
+html[dir="rtl"] .footer-col a:hover {
+  transform: translateX(-4px);
+}
+
+/* ── Marquee runs inline-ward (right side in RTL) ─────────── */
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+/* ── Phosphor directional icons flip with the layout ──────── */
+html[dir="rtl"] .ph-arrow-right,
+html[dir="rtl"] .ph-arrow-left,
+html[dir="rtl"] .ph-caret-right,
+html[dir="rtl"] .ph-caret-left,
+html[dir="rtl"] .ph-sign-in,
+html[dir="rtl"] .ph-sign-out,
+html[dir="rtl"] .ph-paper-plane-tilt,
+html[dir="rtl"] .ph-arrow-down-left {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Swiper navigation in RTL: prev/next glyphs point inward */
+html[dir="rtl"] .swiper-nav-btn .ph-caret-left,
+html[dir="rtl"] .swiper-nav-btn .ph-caret-right,
+html[dir="rtl"] .page-btn .ph-caret-left,
+html[dir="rtl"] .page-btn .ph-caret-right,
+html[dir="rtl"] .pd-gallery-prev .ph-caret-left,
+html[dir="rtl"] .pd-gallery-next .ph-caret-right {
+  transform: scaleX(-1);
+}
+
+/* ── Direction-aware reveal slide (optional helper) ───────── */
+[data-reveal-side][data-reveal-side="start"] {
+  --reveal-slide-x: -24px;
+}
+[dir="rtl"] [data-reveal-side="start"] {
+  --reveal-slide-x: 24px;
+}
+
+/* Ensure numeric content renders with the correct glyph set */
+html[data-lang="fa"] .hero-stat .num,
+html[data-lang="fa"] .stat-card .num,
+html[data-lang="fa"] .nf-code {
+  font-feature-settings: "ss01";
+}
+
+/* ── Search bar control order reads right-to-left ─────────── */
+html[dir="rtl"] .hero-search .hs-bar input {
+  text-align: right;
+}
+html[dir="rtl"] .catalog-toolbar .ct-search input {
+  text-align: right;
+}
+
+/* ── Breadcrumb separators flow correctly under RTL ───────── */
+html[dir="rtl"] .breadcrumbs .sep {
+  transform: scaleX(-1);
+}
+
+/* ── Inline form labels inside checklines (RTL knob) ───────── */
+html[dir="rtl"] .checkline {
+  gap: 10px;
+}

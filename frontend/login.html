@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("atlas_lang");
+        if (l !== "fa" && l !== "en" && l !== "ar") l = "fa";
+        var d = l === "en" ? "ltr" : "rtl";
+        document.documentElement.setAttribute("lang", l);
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+  <title data-i18n="meta.login.title">Sign in — ATLAS</title>
+  <meta name="description" content="Sign in to your ATLAS account." data-i18n-attr="content:meta.login.desc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Tajawal:wght@300;400;500;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/rtl.css" />
+</head>
+<body data-page="login" data-auth="guest-only" data-auth-form="login">
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-word">ATLAS</div>
+      <div class="preloader-line"></div>
+    </div>
+  </div>
+
+  <nav class="nav" id="navbar"></nav>
+
+  <main class="page">
+    <div class="auth-wrap">
+      <div class="auth-card panel">
+        <div class="auth-head">
+          <span class="eyebrow"><span class="dot"></span> <span data-i18n="auth.memberAccess">Member access</span></span>
+          <h1 data-i18n-html="auth.welcomeBack">Welcome <em>back</em></h1>
+          <p data-i18n="auth.loginSub">Sign in to manage your company and products.</p>
+        </div>
+
+        <div class="form-banner" id="auth-banner" role="status"></div>
+
+        <form id="auth-form" novalidate>
+          <div class="field">
+            <label for="email"><span data-i18n="auth.emailLabel">Email</span> <span class="req">*</span></label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email"
+                   placeholder="you@company.com" data-i18n-attr="placeholder:auth.emailPlaceholder" required />
+            <span class="field-error" data-i18n="auth.validEmail">Enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label for="password"><span data-i18n="auth.passwordLabel">Password</span> <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input class="input" type="password" id="password" name="password"
+                     autocomplete="current-password" placeholder="••••••••" required />
+              <button type="button" class="pw-toggle" data-toggle-pw aria-label="Show password" data-i18n-attr="aria-label:auth.showPassword"> 
+                <i class="ph ph-eye"></i>
+              </button>
+            </div>
+            <span class="field-error" data-i18n="auth.passwordRequired">Password is required.</span>
+          </div>
+
+          <div style="text-align:start;margin-bottom:20px">
+            <a href="/forgot-password.html" style="color:var(--gold-2);font-size:.87rem" data-i18n="auth.forgotPassword">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-primary btn-lg" type="submit" id="submit-btn" style="width:100%">
+            <i class="ph ph-sign-in"></i> <span data-i18n="auth.signInBtn">Sign in</span>
+          </button>
+        </form>
+
+        <p class="auth-alt" data-i18n-html="auth.newToPrompt">New to ATLAS? <a href="/register.html">Create a free profile</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script type="module">
+    import gsap from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
+    window.gsap = gsap;
+  </script>
+  <script type="module">
+    import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js/+esm";
+    window.ScrollTrigger = ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+  </script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/auth.js"></script>
+</body>
+</html>

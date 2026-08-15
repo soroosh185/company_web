@@ -1,0 +1,1 @@
+# Application database layer: SQLAlchemy engine + session factory + Base.

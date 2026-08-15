@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("atlas_lang");
+        if (l !== "fa" && l !== "en" && l !== "ar") l = "fa";
+        var d = l === "en" ? "ltr" : "rtl";
+        document.documentElement.setAttribute("lang", l);
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+  <title data-i18n="meta.index.title">ATLAS — Premium Company &amp; Product Directory</title>
+  <meta name="description" content="Explore world-class companies, discover innovative products, galleries, videos and catalogs — all in one elegant, searchable space." data-i18n-attr="content:meta.index.desc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Tajawal:wght@300;400;500;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/rtl.css" />
+</head>
+<body data-page="index">
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-word">ATLAS</div>
+      <div class="preloader-line"></div>
+    </div>
+  </div>
+
+  <nav class="nav" id="navbar"></nav>
+
+  <main class="page">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <span class="eyebrow" data-hero><span class="dot"></span> <span data-i18n="home.heroEyebrow">The premium company directory</span></span>
+        <h1 class="display-hero" data-hero data-i18n-html="home.heroTitle">
+          Discover the companies<br />shaping <span class="em">tomorrow</span>
+        </h1>
+        <p class="lead" data-hero data-i18n="home.heroLead">
+          Explore world-class companies, browse their products, galleries,
+          videos and catalogs — all in one elegant, searchable space.
+          No orders. No checkout. Pure discovery.
+        </p>
+
+        <form class="hero-search" data-hero action="/search.html" method="get" role="search">
+          <div class="hs-bar">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="search" name="q" placeholder="Search companies, products, regions…"
+                   data-i18n-attr="placeholder:home.searchPlaceholder;aria-label:home.searchAria"
+                   aria-label="Search the directory" />
+            <button class="btn btn-primary" type="submit">
+              <i class="ph ph-arrow-right"></i><span class="link-hide-sm" data-i18n="home.searchSubmit">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="hero-cta" data-hero>
+          <a class="btn btn-ghost btn-lg" href="/companies.html"><i class="ph ph-buildings"></i> <span data-i18n="home.exploreCompanies">Explore companies</span></a>
+          <a class="btn btn-primary btn-lg" href="/register.html"><i class="ph ph-plus-circle"></i> <span data-i18n="home.addCompany">Add your company</span></a>
+        </div>
+        <div class="hero-trust" data-hero data-i18n="home.heroTrust">Trusted by leading companies worldwide · Free to join</div>
+      </div>
+
+      <div class="container hero-stats">
+        <div class="hero-stat"><div class="num" id="stat-companies">0</div><div class="lbl" data-i18n="home.statCompanies">Companies</div></div>
+        <div class="hero-stat"><div class="num" id="stat-products">0</div><div class="lbl" data-i18n="home.statProducts">Products</div></div>
+        <div class="hero-stat"><div class="num" id="stat-categories">0</div><div class="lbl" data-i18n="home.statCategories">Categories</div></div>
+      </div>
+
+      <div class="scroll-hint" data-hero><span class="mouse"></span><span data-i18n="home.scrollHint">Scroll</span></div>
+    </section>
+    <!-- ═══════════ MARQUEE ═══════════ -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item"><i class="ph ph-globe-hemisphere-west"></i> <span data-i18n="home.marqueeFallback">ATLAS Directory</span></span>
+      </div>
+    </section>
+
+    <!-- ═══════════ FEATURED COMPANIES ═══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head" data-reveal>
+            <div class="section-kicker" data-i18n="home.featuredCompaniesKicker">01 — Featured companies</div>
+            <h2 data-i18n-html="home.featuredCompaniesTitle">Meet the <em>flagship</em> members</h2>
+          </div>
+          <div class="swiper-controls" data-reveal>
+            <button class="swiper-nav-btn" id="co-prev" aria-label="Previous companies" data-i18n-attr="aria-label:home.prevCompanies"><i class="ph ph-caret-left"></i></button>
+            <button class="swiper-nav-btn" id="co-next" aria-label="Next companies" data-i18n-attr="aria-label:home.nextCompanies"><i class="ph ph-caret-right"></i></button>
+          </div>
+        </div>
+        <div id="featured-companies"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CATEGORIES ═══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <div class="section-kicker" data-i18n="home.categoriesKicker">02 — Categories</div>
+          <h2 data-i18n-html="home.categoriesTitle">Browse by <em>discipline</em></h2>
+          <p class="lead" data-i18n="home.categoriesLead">From artificial intelligence to renewable energy — find the innovators behind every industry.</p>
+        </div>
+        <div id="home-categories" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ FEATURED PRODUCTS ═══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div class="section-head">
+            <div class="section-kicker" data-i18n="home.featuredProductsKicker">03 — Featured products</div>
+            <h2 data-i18n-html="home.featuredProductsTitle">Innovation, <em>in detail</em></h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/products.html"><span data-i18n="home.allProducts">All products</span> <i class="ph ph-arrow-right"></i></a>
+        </div>
+        <div id="featured-products" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ GLOBAL DISCOVERY ═══════════ -->
+    <section class="section discovery-band">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <div class="section-kicker" data-i18n="home.discoveryKicker">04 — Global discovery</div>
+          <h2 data-i18n-html="home.discoveryTitle">One directory, <em>every industry</em></h2>
+        </div>
+        <div class="feature-grid" data-reveal-group>
+          <div class="feature-card">
+            <div class="fc-icon"><i class="ph ph-magnifying-glass"></i></div>
+            <h3 data-i18n="home.featSearch">Deep search</h3>
+            <p data-i18n="home.featSearchDesc">Instant global search across companies, products, regions and booths.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fc-icon"><i class="ph ph-globe-simple"></i></div>
+            <h3 data-i18n="home.featReach">International reach</h3>
+            <p data-i18n="home.featReachDesc">Members from every continent, each with full contact detail and location.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fc-icon"><i class="ph ph-folder-open"></i></div>
+            <h3 data-i18n="home.featMedia">Rich media</h3>
+            <p data-i18n="home.featMediaDesc">Galleries, video demos and downloadable catalogs for every product.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SOCIAL PROOF ═══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <div class="section-kicker" data-i18n="home.lovedKicker">05 — Why members join</div>
+          <h2 data-i18n-html="home.lovedTitle">Loved by <em>innovators</em></h2>
+        </div>
+        <div class="quote-strip" data-reveal-group>
+          <div class="quote-card">
+            <div class="q-mark">“</div>
+            <p data-i18n="home.quote1">ATLAS put our industrial platforms in front of buyers in 30 countries — without a single ad.</p>
+            <div class="q-auth"><span class="q-av">N</span>
+              <div><div class="q-name">NexaTech Industries</div><div class="q-role">San Francisco · United States</div></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-mark">“</div>
+            <p data-i18n="home.quote2">A beautifully structured profile for our solar portfolio. Partners find us through the category browse daily.</p>
+            <div class="q-auth"><span class="q-av">A</span>
+              <div><div class="q-name">Aurora Renewable Energy</div><div class="q-role">Berlin · Germany</div></div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-mark">“</div>
+            <p data-i18n="home.quote3">The cleanest B2B directory we have used. Discovery, media, downloads — all in one place.</p>
+            <div class="q-auth"><span class="q-av">M</span>
+              <div><div class="q-name">MediLife Medical</div><div class="q-role">London · United Kingdom</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CTA ═══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div class="cta-inner">
+            <span class="eyebrow"><span class="dot"></span> <span data-i18n="home.ctaEyebrow">Join the directory</span></span>
+            <h2 data-i18n-html="home.ctaTitle">Your company belongs <em>here</em></h2>
+            <p class="lead" data-i18n="home.ctaLead">Create a free profile, publish your products and reach
+               a global audience of buyers, partners and press — in minutes.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="/register.html"><i class="ph ph-user-plus"></i> <span data-i18n="common.joinFree">Join free</span></a>
+              <a class="btn btn-ghost btn-lg" href="/companies.html"><span data-i18n="home.exploreFirst">Explore first</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+  <script type="module">
+    import gsap from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
+    window.gsap = gsap;
+  </script>
+  <script type="module">
+    import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js/+esm";
+    window.ScrollTrigger = ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+  </script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("atlas_lang");
+        if (l !== "fa" && l !== "en" && l !== "ar") l = "fa";
+        var d = l === "en" ? "ltr" : "rtl";
+        document.documentElement.setAttribute("lang", l);
+        document.documentElement.setAttribute("dir", d);
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+  <title data-i18n="meta.categories.title">Categories — ATLAS</title>
+  <meta name="description" content="Browse the catalogue by industry discipline — from artificial intelligence to renewable energy." data-i18n-attr="content:meta.categories.desc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Tajawal:wght@300;400;500;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/rtl.css" />
+</head>
+<body data-page="categories">
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-word">ATLAS</div>
+      <div class="preloader-line"></div>
+    </div>
+  </div>
+
+  <nav class="nav" id="navbar"></nav>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container page-hero-content">
+        <div class="breadcrumbs"><a href="/index.html" data-i18n="common.home">Home</a> <span class="sep">/</span> <span class="current" data-i18n="common.categories">Categories</span></div>
+        <span class="eyebrow" data-reveal><span class="dot"></span> <span data-i18n="catalog.theCatalogue">The catalogue</span></span>
+        <h1 data-reveal data-i18n-html="catalog.categoriesTitle">Categories &amp; <em>disciplines</em></h1>
+        <p class="lead" data-reveal data-i18n="catalog.categoriesLead">
+          Every industry, organised. Pick a discipline and explore
+          the products and companies behind it.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="categories-grid" data-reveal></div>
+        <div id="categories-pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script type="module">
+    import gsap from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm";
+    window.gsap = gsap;
+  </script>
+  <script type="module">
+    import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js/+esm";
+    window.ScrollTrigger = ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+  </script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/categories.js"></script>
+</body>
+</html>

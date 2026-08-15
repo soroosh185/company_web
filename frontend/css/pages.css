@@ -1,0 +1,246 @@
+/* ============================================================
+   pages.css — page-specific layouts
+   ============================================================ */
+
+/* ── Home sections ─────────────────────────────────────────── */
+.section {
+  padding-block: clamp(4.2rem, 8vw, 7rem);
+  position: relative;
+}
+
+.home-featured .section-head-row { margin-bottom: 0; }
+
+.home-product-grid .section-pad {
+  padding-bottom: clamp(4.2rem, 8vw, 7rem);
+}
+
+/* ── Global discovery band ─────────────────────────────────── */
+.discovery-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(700px 340px at 12% 0%, rgba(201, 167, 106, 0.12), transparent 65%),
+    radial-gradient(620px 320px at 90% 100%, rgba(157, 184, 207, 0.1), transparent 60%),
+    var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+
+/* ── Companies / Products list pages ───────────────────────── */
+.catalog-page .page-body {
+  padding-block: clamp(2rem, 4vw, 3.2rem);
+}
+
+/* ── Company detail page ───────────────────────────────────── */
+.company-detail .cd-main {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.company-detail .cd-desc {
+  color: var(--text-2);
+  font-size: 1.04rem;
+  line-height: 1.75;
+  max-width: 720px;
+}
+
+.company-detail .cd-block {
+  margin-top: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.company-detail .cd-block .block-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wider);
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.company-detail .cd-block .block-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── Product detail page ───────────────────────────────────── */
+.product-detail .pd-top {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.product-detail .pd-title {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  margin: 16px 0 10px;
+}
+
+.product-detail .pd-brand-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-detail .pd-desc {
+  color: var(--text-2);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin-top: 18px;
+  max-width: 720px;
+}
+
+.product-detail .pd-block {
+  margin-top: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.product-detail .pd-block .block-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wider);
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-detail .pd-block .block-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.pd-company-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color var(--t-fast);
+}
+
+.pd-company-card:hover { border-color: var(--line-gold); }
+
+.pd-company-card .pdc-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--grad-gold);
+  color: #17120a;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pd-company-card .pdc-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-company-card .pdc-name { font-weight: 600; font-size: 0.95rem; }
+.pd-company-card .pdc-meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* File downloads row */
+.downloads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Dashboard panels ──────────────────────────────────────── */
+.dash-panel {
+  margin-bottom: 26px;
+}
+
+.dash-panel .recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Profile / settings forms ──────────────────────────────── */
+.profile-form {
+  max-width: 640px;
+}
+
+/* ── Search page ───────────────────────────────────────────── */
+.search-hero .big-search {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.search-results {
+  padding-block: 26px 40px;
+}
+
+/* ── Companies page country pills ──────────────────────────── */
+.country-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.country-chip {
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+}
+
+.country-chip:hover {
+  color: var(--gold-2);
+  border-color: var(--line-gold);
+}
+
+.country-chip.active {
+  color: var(--gold-2);
+  border-color: var(--line-gold);
+  background: rgba(201, 167, 106, 0.1);
+}
+
+/* ── Login/register success banners ────────────────────────── */
+.form-banner {
+  display: none;
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  margin-bottom: 18px;
+}
+
+.form-banner.show { display: block; }
+.form-banner.success {
+  background: var(--green-bg);
+  border: 1px solid rgba(127, 182, 154, 0.35);
+  color: var(--green);
+}
+.form-banner.error {
+  background: var(--red-bg);
+  border: 1px solid rgba(224, 101, 92, 0.35);
+  color: #f0a29b;
+}
+
+/* ── Reveal helpers (GSAP initial states) ──────────────────── */
+[data-reveal] {
+  opacity: 0;
+}
+
+.reduced-motion [data-reveal] {
+  opacity: 1;
+}

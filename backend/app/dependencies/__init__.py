@@ -1,0 +1,1 @@
+# FastAPI dependencies: auth guards, database, service factories.

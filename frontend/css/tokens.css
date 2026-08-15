@@ -1,0 +1,258 @@
+/* ============================================================
+   ATLAS — Company & Product Directory
+   Design tokens · editorial luxury + technical instrument panel
+   ------------------------------------------------------------
+   Design authority: ui-ux-pro-max skill
+   · Colors  — "E-commerce Luxury" warm-ink dark + brass accent
+   · Type    — "Classic Elegant" Playfair Display + Inter,
+               with IBM Plex Mono as a technical counterpoint
+   · Style   — Liquid Glass + Editorial minimalism (dark, premium)
+   ============================================================ */
+
+:root {
+  /* ── Color: ink & ivory (warm dark) ─────────────────────── */
+  --bg: #0b0b0e;
+  --bg-2: #101014;
+  --bg-3: #15151c;
+  --bg-4: #1b1b24;
+
+  --surface: rgba(244, 241, 234, 0.035);
+  --surface-2: rgba(244, 241, 234, 0.06);
+  --surface-3: rgba(244, 241, 234, 0.1);
+  --glass: rgba(21, 21, 28, 0.72);
+  --glass-strong: rgba(27, 27, 36, 0.9);
+
+  --line: rgba(244, 241, 234, 0.08);
+  --line-strong: rgba(244, 241, 234, 0.16);
+  --line-gold: rgba(201, 167, 106, 0.35);
+
+  /* ── Color: text ────────────────────────────────────────── */
+  --text: #f4f1ea;          /* warm ivory */
+  --text-2: #a9a49c;
+  --text-3: #6f6a62;
+
+  /* ── Color: brand ───────────────────────────────────────── */
+  --gold: #c9a76a;          /* brass */
+  --gold-2: #e6cc96;
+  --gold-3: #9e8148;
+  --gold-deep: #7c6336;
+
+  --ice: #9db8cf;           /* platinum-slate (technical accent) */
+  --ice-2: #c8d9e9;
+  --ice-deep: #5f7d99;
+
+  --red: #e0655c;
+  --red-bg: rgba(224, 101, 92, 0.12);
+  --green: #7fb69a;
+  --green-bg: rgba(127, 182, 154, 0.12);
+  --amber: #d9a45e;
+
+  /* ── Gradients ──────────────────────────────────────────── */
+  --grad-gold: linear-gradient(135deg, #e6cc96 0%, #c9a76a 48%, #9e8148 100%);
+  --grad-gold-soft: linear-gradient(160deg, rgba(230, 204, 150, 0.16), rgba(201, 167, 106, 0.04) 60%);
+  --grad-ice: linear-gradient(135deg, #c8d9e9 0%, #9db8cf 55%, #5f7d99 100%);
+  --grad-text: linear-gradient(115deg, #f4f1ea 0%, #e6cc96 45%, #c9a76a 70%, #9db8cf 100%);
+  --grad-surface: linear-gradient(180deg, rgba(244, 241, 234, 0.06) 0%, rgba(244, 241, 234, 0.015) 100%);
+  --grad-hero: radial-gradient(900px 420px at 18% 8%, rgba(201, 167, 106, 0.12), transparent 62%),
+               radial-gradient(760px 400px at 85% 14%, rgba(157, 184, 207, 0.09), transparent 60%),
+               radial-gradient(640px 500px at 50% 110%, rgba(201, 167, 106, 0.07), transparent 70%);
+
+  /* ── Shadows / glow (warm) ──────────────────────────────── */
+  --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 48px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.62);
+  --glow-gold: 0 10px 46px rgba(201, 167, 106, 0.22);
+  --glow-gold-lg: 0 18px 70px rgba(201, 167, 106, 0.3);
+  --glow-ice: 0 10px 44px rgba(157, 184, 207, 0.16);
+
+  /* ── Radius ─────────────────────────────────────────────── */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-2xl: 42px;
+  --r-pill: 999px;
+}
+:root {
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+
+  --fs-hero: clamp(2.7rem, 6.4vw, 5.4rem);
+  --fs-h1: clamp(2rem, 4.2vw, 3.4rem);
+  --fs-h2: clamp(1.55rem, 3vw, 2.4rem);
+  --fs-h3: clamp(1.12rem, 1.9vw, 1.5rem);
+  --fs-h4: 1.06rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.89rem;
+  --fs-xs: 0.78rem;
+
+  --track-wider: 0.22em;
+  --track-wide: 0.12em;
+  --leading-tight: 1.12;
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --container: 1280px;
+  --container-narrow: 880px;
+  --nav-h: 84px;
+  --gutter: clamp(1.15rem, 3.6vw, 2.4rem);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-slow: 640ms;
+
+  /* ── Z-scale (ux-guidelines: defined scale, no 9999) ───── */
+  --z-nav: 100;
+  --z-overlay: 90;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-preloader: 400;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #2b2b36 var(--bg);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: rgba(201, 167, 106, 0.32);
+  color: #fff;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #33333f, #23232c);
+  border-radius: var(--r-pill);
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #45454f;
+}
+
+/* ── Focus rings (accessibility) ───────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Motion preference: kill decorative animation ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Utility ───────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container.narrow {
+  max-width: var(--container-narrow);
+}
+
+.grad-text {
+  background: var(--grad-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gold-text {
+  background: var(--grad-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
